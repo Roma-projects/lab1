@@ -12,6 +12,8 @@ def sum_prod(data: MatrixVectorBatchInput) -> np.ndarray:
     matrices, vectors = data.matrices, data.vectors
     matrices = np.asarray(matrices)
     vectors = np.asarray(vectors)
+    if len(matrices) != len(vectors):
+        raise ValueError("Количество матриц и векторов должно совпадать")
     products = matrices @ vectors
     return np.sum(products, axis=0)
 
@@ -77,6 +79,8 @@ def draw_ellipse(data: EllipseInput) -> np.ndarray:
     semi_axis_x, semi_axis_y = data.semi_axis_x, data.semi_axis_y
     image_height, image_width = data.image_height, data.image_width
     shape_color, background_color = data.shape_color, data.background_color
+    if semi_axis_x <= 0 or semi_axis_y <= 0:
+        raise ValueError("Полуоси эллипса должны быть положительными")
     image = np.zeros((image_height, image_width, 3), dtype=np.uint8)
     image[:, :] = background_color
     x0 = (image_width - 1) / 2

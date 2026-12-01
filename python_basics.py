@@ -34,6 +34,10 @@ def multiplicative_persistence(data: PositiveIntegerInput) -> int:
 def mse(data: VectorPairInput) -> float:
     predicted, expected = data.predicted, data.expected
     n = len(predicted)
+    if n != len(expected):
+        raise ValueError("Векторы должны быть одинаковой длины")
+    if n == 0:
+        raise ValueError("Векторы не должны быть пустыми")
     if n == 0:
         return 0.0
     total = sum((p - e) ** 2 for p, e in zip(predicted, expected))
